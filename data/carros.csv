@@ -1,0 +1,51 @@
+id_carro,nome,tipo,uso_principal,faixa_preco,perfil_textual
+1,Fiat Mobi,hatch,cidade,economico,hatch cidade economico
+2,Renault Kwid,hatch,cidade,economico,hatch cidade economico
+3,Hyundai HB20,hatch,cidade,economico,hatch cidade economico
+4,Chevrolet Onix,hatch,cidade,economico,hatch cidade economico
+5,Volkswagen Polo,hatch,cidade,intermediario,hatch cidade intermediario
+6,Toyota Yaris Hatch,hatch,cidade,intermediario,hatch cidade intermediario
+7,Peugeot 208,hatch,cidade,intermediario,hatch cidade intermediario
+8,Citroen C3,hatch,cidade,economico,hatch cidade economico
+9,Honda City Hatchback,hatch,cidade,intermediario,hatch cidade intermediario
+10,Mini Cooper,hatch,desempenho,premium,hatch desempenho premium
+11,Toyota Corolla,sedan,familia,intermediario,sedan familia intermediario
+12,Honda Civic,sedan,familia,intermediario,sedan familia intermediario
+13,Nissan Sentra,sedan,familia,intermediario,sedan familia intermediario
+14,Chevrolet Cruze,sedan,viagem,intermediario,sedan viagem intermediario
+15,Volkswagen Virtus,sedan,familia,intermediario,sedan familia intermediario
+16,Hyundai HB20S,sedan,cidade,economico,sedan cidade economico
+17,Toyota Yaris Sedan,sedan,familia,intermediario,sedan familia intermediario
+18,BMW 320i,sedan,desempenho,premium,sedan desempenho premium
+19,Audi A3 Sedan,sedan,desempenho,premium,sedan desempenho premium
+20,Mercedes-Benz C180,sedan,viagem,premium,sedan viagem premium
+21,Jeep Renegade,suv,cidade,intermediario,suv cidade intermediario
+22,Hyundai Creta,suv,familia,intermediario,suv familia intermediario
+23,Volkswagen T-Cross,suv,familia,intermediario,suv familia intermediario
+24,Chevrolet Tracker,suv,cidade,intermediario,suv cidade intermediario
+25,Honda HR-V,suv,familia,intermediario,suv familia intermediario
+26,Toyota Corolla Cross,suv,familia,intermediario,suv familia intermediario
+27,Jeep Compass,suv,viagem,intermediario,suv viagem intermediario
+28,Nissan Kicks,suv,cidade,intermediario,suv cidade intermediario
+29,Caoa Chery Tiggo 5X,suv,familia,intermediario,suv familia intermediario
+30,Volvo XC60,suv,viagem,premium,suv viagem premium
+31,Fiat Strada,picape,trabalho,economico,picape trabalho economico
+32,Volkswagen Saveiro,picape,trabalho,economico,picape trabalho economico
+33,Chevrolet Montana,picape,trabalho,intermediario,picape trabalho intermediario
+34,Renault Oroch,picape,trabalho,intermediario,picape trabalho intermediario
+35,Fiat Toro,picape,trabalho,intermediario,picape trabalho intermediario
+36,Toyota Hilux,picape,trabalho,premium,picape trabalho premium
+37,Chevrolet S10,picape,trabalho,premium,picape trabalho premium
+38,Ford Ranger,picape,viagem,premium,picape viagem premium
+39,Mitsubishi L200,picape,trabalho,premium,picape trabalho premium
+40,Nissan Frontier,picape,viagem,premium,picape viagem premium
+41,Volkswagen Golf GTI,esportivo,desempenho,premium,esportivo desempenho premium
+42,Ford Mustang,esportivo,desempenho,premium,esportivo desempenho premium
+43,Chevrolet Camaro,esportivo,desempenho,premium,esportivo desempenho premium
+44,Porsche 911,esportivo,desempenho,premium,esportivo desempenho premium
+45,BMW M2,esportivo,desempenho,premium,esportivo desempenho premium
+46,Audi TT,esportivo,desempenho,premium,esportivo desempenho premium
+47,Toyota GR Corolla,esportivo,desempenho,premium,esportivo desempenho premium
+48,Subaru WRX,esportivo,desempenho,premium,esportivo desempenho premium
+49,Mercedes-AMG A45,esportivo,desempenho,premium,esportivo desempenho premium
+50,Jaguar F-Type,esportivo,desempenho,premium,esportivo desempenho premium
