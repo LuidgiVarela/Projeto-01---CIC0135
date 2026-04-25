@@ -60,6 +60,25 @@ def criar_perfil_usuario(tipo: str, uso_principal: str, faixa_preco: str) -> str
     return f"{tipo} {uso_principal} {faixa_preco}"
 
 
+def contar_caracteristicas_iguais(
+    carro: pd.Series,
+    tipo: str,
+    uso_principal: str,
+    faixa_preco: str,
+) -> int:
+    """Conta quantas caracteristicas do carro batem com o perfil do usuario."""
+    total = 0
+
+    if carro["tipo"] == tipo:
+        total += 1
+    if carro["uso_principal"] == uso_principal:
+        total += 1
+    if carro["faixa_preco"] == faixa_preco:
+        total += 1
+
+    return total
+
+
 def recomendar_carros(
     tipo: str,
     uso_principal: str,
@@ -93,6 +112,13 @@ def recomendar_carros(
 
     resultado = df_candidatos.copy()
     resultado["similaridade"] = similaridades
+    resultado["caracteristicas_iguais"] = resultado.apply(
+        contar_caracteristicas_iguais,
+        axis=1,
+        tipo=tipo,
+        uso_principal=uso_principal,
+        faixa_preco=faixa_preco,
+    )
 
     colunas_resultado = [
         "id_carro",
@@ -100,12 +126,17 @@ def recomendar_carros(
         "tipo",
         "uso_principal",
         "faixa_preco",
+        "caracteristicas_iguais",
         "similaridade",
     ]
 
-    # Ordenamos do carro mais parecido para o menos parecido e retornamos os 5 primeiros.
+    # Ordenamos primeiro pela quantidade de caracteristicas iguais.
+    # Em caso de empate, usamos a similaridade do cosseno.
     return (
-        resultado.sort_values(by="similaridade", ascending=False)
+        resultado.sort_values(
+            by=["caracteristicas_iguais", "similaridade"],
+            ascending=False,
+        )
         .head(quantidade)
         .loc[:, colunas_resultado]
         .reset_index(drop=True)

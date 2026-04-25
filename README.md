@@ -55,6 +55,11 @@ pip install -r requirements.txt
 streamlit run app/app.py
 ```
 
+A interface possui um cadastro simples para o novo usuário, com nome e e-mail opcional.
+Depois disso, o usuário informa o perfil desejado e recebe as recomendações.
+Na tabela final, a coluna de compatibilidade mostra a similaridade calculada pelo modelo,
+e a coluna de características iguais mostra quantas das 3 escolhas bateram com cada carro.
+
 ## Executar o notebook
 
 ```bash

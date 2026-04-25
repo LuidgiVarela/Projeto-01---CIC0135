@@ -5,7 +5,7 @@
 **Projeto:** Sistema de recomendação de carros por conteúdo  
 **Disciplina:** Introdução à Inteligência Artificial  
 **Tema escolhido:** loja de carros / catálogo de veículos  
-**Integrantes:** preencher com nomes e matrículas antes da entrega
+**Integrantes:** Luidgi Varela Carneiro - 231011669
 
 ## 2. Objetivo
 
@@ -97,7 +97,7 @@ O fluxo do modelo é:
 6. Aplicar TF-IDF sobre os perfis textuais dos carros candidatos.
 7. Transformar o perfil do usuário em vetor usando o mesmo TF-IDF.
 8. Calcular a similaridade do cosseno entre o usuário e cada carro candidato.
-9. Ordenar os carros pela maior similaridade.
+9. Ordenar os carros pela maior quantidade de características iguais e, em caso de empate, pela maior similaridade.
 10. Retornar os carros mais compatíveis.
 
 O filtro por `tipo` foi usado porque essa característica representa uma escolha estrutural do usuário. Assim, se o usuário escolhe `hatch`, o sistema evita recomendar uma `picape` apenas porque ela possui outras palavras em comum com o perfil informado.
@@ -128,6 +128,10 @@ Depois que os textos são transformados em vetores, o sistema calcula a similari
 
 Quanto maior a similaridade, mais compatível o carro é com o perfil informado.
 
+Na interface, esse valor aparece como compatibilidade. Ele não deve ser entendido como uma probabilidade exata de o usuário gostar do carro. Ele indica apenas a proximidade matemática entre os textos comparados pelo modelo.
+
+Para deixar a recomendação mais fácil de interpretar, a interface também mostra quantas das 3 características escolhidas pelo usuário são iguais às características do carro recomendado.
+
 Exemplo de perfil informado pelo usuário:
 
 ```text
@@ -146,11 +150,15 @@ app/app.py
 
 Na interface, o usuário escolhe:
 
+- nome;
+- e-mail opcional;
 - tipo de carro;
 - uso principal;
 - faixa de preço.
 
-Depois de preencher o perfil, o usuário clica no botão para gerar recomendações. O sistema monta o perfil textual, executa o recomendador e exibe uma tabela com os carros mais compatíveis.
+Depois de preencher o cadastro simples e o perfil, o usuário clica no botão para gerar recomendações. O sistema monta o perfil textual, executa o recomendador e exibe uma tabela com os carros mais compatíveis.
+
+O cadastro não é salvo em banco de dados, pois o objetivo do projeto é demonstrar o funcionamento do sistema de recomendação para um novo usuário.
 
 ## 11. Notebook principal
 
@@ -205,3 +213,9 @@ O projeto atende ao enunciado ao implementar um sistema de recomendação por co
 O modelo usa TF-IDF para representar os perfis dos carros e similaridade do cosseno para comparar esses perfis com o perfil informado por um novo usuário. A interface permite que o usuário preencha suas preferências e receba recomendações de forma simples.
 
 A solução foi mantida propositalmente simples e didática para facilitar a compreensão, a manutenção do código e a apresentação do projeto.
+
+## 14. Referências
+
+- Documentação do scikit-learn sobre `TfidfVectorizer`.
+- Documentação do scikit-learn sobre `cosine_similarity`.
+- Documentação do Streamlit para construção da interface.
