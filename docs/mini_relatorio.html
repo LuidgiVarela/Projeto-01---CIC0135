@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Mini-relatorio - Sistema de Recomendacao de Carros</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1.35cm 1.45cm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #111;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.35pt;
+      line-height: 1.32;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: 16pt;
+      line-height: 1.15;
+    }
+
+    h2 {
+      margin: 11px 0 4px;
+      font-size: 11.6pt;
+    }
+
+    p {
+      margin: 0 0 6px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 4px 0 7px 18px;
+      padding: 0;
+    }
+
+    li {
+      margin: 0 0 2px;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.6pt;
+    }
+
+    .meta {
+      margin: 0 0 10px;
+      text-align: center;
+      font-size: 10.1pt;
+    }
+
+    .small {
+      font-size: 9.7pt;
+    }
+
+    .box {
+      border: 1px solid #b8b8b8;
+      padding: 7px 9px;
+      margin: 6px 0 8px;
+      break-inside: avoid;
+    }
+
+    .page-break {
+      break-before: page;
+    }
+  </style>
+</head>
+<body>
+  <h1>Mini-relatório do Projeto: Sistema de Recomendação de Carros</h1>
+  <p class="meta">
+    <strong>Disciplina:</strong> Introdução à Inteligência Artificial<br>
+    <strong>Integrante:</strong> Luidgi Varela Carneiro - 231011669<br>
+    <strong>Tema:</strong> loja de carros / catálogo de veículos
+  </p>
+
+  <h2>1. Objetivo</h2>
+  <p>
+    O objetivo do projeto é implementar um sistema inteligente de recomendação por conteúdo para uma loja de carros.
+    O sistema recebe o perfil informado por um novo usuário e retorna os veículos mais compatíveis com suas preferências.
+    As recomendações são calculadas a partir das características dos produtos, usando TF-IDF e similaridade do cosseno.
+  </p>
+
+  <h2>2. Ramo de negócio e produtos</h2>
+  <p>
+    O ramo de negócio escolhido foi uma loja de carros. Cada produto da base representa um veículo disponível no catálogo.
+    A base principal está em <code>data/carros.csv</code> e contém 50 carros cadastrados. Cada carro possui exatamente
+    três características usadas pelo recomendador:
+  </p>
+  <ul>
+    <li><code>tipo</code>: hatch, sedan, suv, picape ou esportivo;</li>
+    <li><code>uso_principal</code>: cidade, família, trabalho, viagem ou desempenho;</li>
+    <li><code>faixa_preco</code>: econômico, intermediário ou premium.</li>
+  </ul>
+  <p>
+    Além dessas colunas, a base possui dados auxiliares como identificador, nome do carro e perfil textual. O
+    <code>perfil_textual</code> é formado pela junção das três características, por exemplo:
+    <code>suv familia intermediario</code>. Esse texto é a entrada usada pelo modelo de recomendação.
+  </p>
+
+  <h2>3. Matriz de utilidade</h2>
+  <p>
+    A matriz de utilidade está em <code>data/matriz_utilidade.csv</code>. Ela contém 500 linhas de avaliações simuladas,
+    com os campos <code>id_usuario</code>, <code>id_carro</code> e <code>nota</code>. O padrão de avaliação usa notas
+    inteiras de 1 a 5, em que 1 representa muito pouco interesse e 5 representa muito interesse.
+  </p>
+  <p>
+    Embora o recomendador principal seja baseado em conteúdo, a matriz de utilidade foi incluída para organizar os dados
+    de treinamento do projeto e atender ao requisito de possuir uma base com avaliações.
+  </p>
+
+  <h2>4. Modelo de recomendação</h2>
+  <p>
+    O modelo implementado é um recomendador baseado em conteúdo. A ideia central é comparar o perfil textual desejado
+    pelo usuário com o perfil textual dos carros cadastrados. Para isso, o projeto usa o <code>TfidfVectorizer</code> do
+    scikit-learn, que transforma textos curtos em vetores numéricos.
+  </p>
+  <p>O fluxo principal do modelo é:</p>
+  <ol>
+    <li>carregar a base de carros;</li>
+    <li>validar as três características obrigatórias de cada produto;</li>
+    <li>montar ou atualizar o <code>perfil_textual</code> dos carros;</li>
+    <li>receber o perfil do novo usuário;</li>
+    <li>filtrar os candidatos pelo tipo de carro escolhido;</li>
+    <li>aplicar TF-IDF aos perfis dos carros candidatos;</li>
+    <li>calcular a similaridade do cosseno entre o usuário e cada carro;</li>
+    <li>ordenar as recomendações pela quantidade de características iguais e pela similaridade.</li>
+  </ol>
+  <p>
+    O filtro por tipo foi usado porque essa característica representa uma preferência estrutural. Assim, se o usuário
+    escolhe um hatch, o sistema evita recomendar uma picape apenas por haver semelhança em outras palavras do perfil.
+  </p>
+
+  <h2>5. TF-IDF e similaridade do cosseno</h2>
+  <p>
+    O TF-IDF transforma cada perfil textual em uma representação numérica. Como cada carro é descrito por poucas palavras,
+    essa técnica permite comparar os perfis de forma simples e interpretável. Depois da vetorização, a similaridade do
+    cosseno mede a proximidade entre o vetor do usuário e os vetores dos carros.
+  </p>
+  <p>
+    Quanto maior a similaridade, maior a compatibilidade entre o perfil informado e o carro avaliado. Na interface, esse
+    valor é exibido como percentual de compatibilidade, acompanhado da quantidade de características iguais entre o perfil
+    do usuário e cada recomendação.
+  </p>
+
+  <h2>6. Interface e demonstração</h2>
+  <p>
+    A interface foi implementada com Streamlit no arquivo <code>app/app.py</code>. O usuário informa nome, e-mail opcional,
+    tipo de carro, uso principal, faixa de preço e quantidade de recomendações desejada. Após clicar no botão de geração,
+    o sistema mostra uma tabela com os carros recomendados, suas características, compatibilidade e quantidade de atributos
+    iguais.
+  </p>
+  <div class="box small">
+    <strong>Comandos de execução:</strong><br>
+    Instalação: <code>pip install -r requirements.txt</code><br>
+    Interface: <code>streamlit run app/app.py</code><br>
+    Notebook: <code>jupyter notebook notebooks/projeto_recomendacao_carros.ipynb</code>
+  </div>
+
+  <h2>7. Notebook</h2>
+  <p>
+    O notebook principal está em <code>notebooks/projeto_recomendacao_carros.ipynb</code>. Ele apresenta o projeto passo a
+    passo, incluindo carregamento da base, verificação dos requisitos, leitura da matriz de utilidade, aplicação do TF-IDF,
+    cálculo da similaridade, exemplos de recomendação e conclusão. Esse notebook é o arquivo principal para entrega e
+    explicação do funcionamento do sistema.
+  </p>
+
+  <h2>8. Conclusão</h2>
+  <p>
+    O projeto atende ao enunciado ao apresentar uma base com 50 produtos, três características por produto, matriz de
+    utilidade com 500 avaliações e uma recomendação para novo usuário. A solução usa recomendação por conteúdo, TF-IDF e
+    similaridade do cosseno, além de uma interface em Streamlit para demonstração em sala.
+  </p>
+  <p>
+    A implementação foi mantida simples e didática para facilitar a compreensão do algoritmo, a manutenção do código e a
+    apresentação acadêmica do projeto.
+  </p>
+
+  <h2>Referências</h2>
+  <ul class="small">
+    <li>Documentação do scikit-learn: <code>TfidfVectorizer</code>.</li>
+    <li>Documentação do scikit-learn: <code>cosine_similarity</code>.</li>
+    <li>Documentação do Streamlit.</li>
+  </ul>
+</body>
+</html>
